@@ -106,6 +106,59 @@ def test_adrs_are_not_crowded_out_by_agent_files(tmp_path):
     assert _kinds(tmp_path).count("adr") == 3
 
 
+def _many_of_each_kind(root: Path, instructions: int = 10) -> list[Path]:
+    """More files of every kind than any reservation, so spare room cannot hide a zero share."""
+    for i in range(20):
+        _write(root, f"packages/pkg{i:02d}/AGENTS.md")
+    for i in range(10):
+        _write(root, f"docs/adr/{i + 1:04d}-decision.md", f"# {i}\n\n- Decided.\n")
+    return [
+        _write(root, f".github/instructions/rule{i}.instructions.md", f"Rule {i}.\n")
+        for i in range(instructions)
+    ]
+
+
+def test_instruction_files_keep_a_share_when_the_earlier_kinds_are_full(tmp_path):
+    """8 agent files plus 4 ADRs used to spend the whole default cap (#44).
+
+    Weights 8, 4 and 4 against a cap of 12 scale to 6, 3 and 3. With every kind
+    overflowing, nothing is left to fill from the spare.
+    """
+    instructions = _many_of_each_kind(tmp_path)
+    found, dropped = context_files(tmp_path, instructions=instructions)
+    kinds = [kind for kind, _ in found]
+    assert len(found) == MAX_CONTEXT_FILES
+    assert kinds.count("agents") == 6
+    assert kinds.count("adr") == 3
+    assert kinds.count("instructions") == 3
+    assert len([path for kind, path in dropped if kind == "instructions"]) == 7
+
+
+def test_reservation_shares_fit_a_lower_cap(tmp_path):
+    """The three shares are integers, never exceed the cap, and sum to it."""
+    instructions = _many_of_each_kind(tmp_path)
+    total = 20 + 10 + len(instructions)
+    # Largest remainder of weights 8, 4, 4. At 16 the declared reservations fit
+    # exactly. Above that, spare slots fill leftover agent files first.
+    expected = {
+        1: {"agents": 1},
+        2: {"agents": 1, "adr": 1},
+        3: {"agents": 1, "adr": 1, "instructions": 1},
+        5: {"agents": 3, "adr": 1, "instructions": 1},
+        12: {"agents": 6, "adr": 3, "instructions": 3},
+        16: {"agents": 8, "adr": 4, "instructions": 4},
+        20: {"agents": 12, "adr": 4, "instructions": 4},
+    }
+    for cap, want in expected.items():
+        found, dropped = context_files(tmp_path, max_files=cap, instructions=instructions)
+        assert len(found) == cap
+        assert len(found) + len(dropped) == total
+        counts: dict[str, int] = {}
+        for kind, _ in found:
+            counts[kind] = counts.get(kind, 0) + 1
+        assert counts == want, cap
+
+
 # ------------------------------------------------------------------ ADRs
 
 

@@ -92,15 +92,23 @@ def read_project(project_path: Path | str, rules: RatingRules) -> ProjectAnalysi
     # on hand first (FR-024).
     instructions = _decide_instructions(project_path, plan, tasks, rules.instructions_mode)
     applicable = [project_path / i.path for i in instructions if i.included]
+    # Captured before the cap rewrites verdicts. A file the cap leaves out is a
+    # different failure from a glob that matches nothing, and the warning for the
+    # latter tells the user to set `sources.instructions: all`, which would not
+    # free a slot.
+    unmatched = [i for i in instructions if not i.included]
 
     # Context files are read alongside the SDD artifacts, never instead of them:
     # they describe the environment, the artifacts describe the work, and the two
     # do not overlap (FR-024).
-    environment = _read_environment(project_path, rules.max_context_files, warnings, applicable)
+    environment, dropped = _read_environment(
+        project_path, rules.max_context_files, warnings, applicable
+    )
+    instructions = _left_out_by_cap(instructions, dropped, project_path)
 
     artifacts = [constitution, spec, tasks, plan, *environment]
 
-    excluded = [i for i in instructions if not i.included]
+    excluded = unmatched
     if excluded:
         names = ", ".join(f"{i.path} ({i.reason})" for i in excluded)
         warnings.append(
@@ -145,13 +153,51 @@ def _decide_instructions(
     return decide(contents, existing, planned, mode, project_path)
 
 
+def _left_out_by_cap(
+    instructions: list[InstructionFile],
+    dropped: list[tuple[str, Path]],
+    project_path: Path,
+) -> list[InstructionFile]:
+    """A file that matched `applyTo` but did not survive the cap did not reach the judge.
+
+    `included` is documented as that fact. Leaving the pre-cap verdict in place
+    told `--json` the opposite of what was read (#44).
+    """
+    left_out = {
+        path.relative_to(project_path).as_posix()
+        for kind, path in dropped
+        if kind == "instructions"
+    }
+    if not left_out:
+        return instructions
+    reason = "matched, but left out by the context-file cap (sources.max_context_files)"
+    updated: list[InstructionFile] = []
+    for item in instructions:
+        if item.included and item.path in left_out:
+            updated.append(
+                InstructionFile(
+                    path=item.path,
+                    apply_to=item.apply_to,
+                    included=False,
+                    reason=reason,
+                )
+            )
+        else:
+            updated.append(item)
+    return updated
+
+
 def _read_environment(
     project_path: Path,
     max_files: int,
     warnings: list[str],
     instructions: list[Path] | None = None,
-) -> list[SDDArtifact]:
-    """Every context file that survives discovery, the cap and the generated check."""
+) -> tuple[list[SDDArtifact], list[tuple[str, Path]]]:
+    """Every context file that survives discovery, the cap and the generated check.
+
+    The second value is what the cap dropped, so the caller can stop reporting
+    those instruction files as included.
+    """
     found, dropped = context_files(project_path, max_files, instructions)
 
     if dropped:
@@ -179,7 +225,7 @@ def _read_environment(
             f"already shows. Remove the generated marker if you wrote it yourself."
         )
 
-    return environment
+    return environment, dropped
 
 
 def _classify(

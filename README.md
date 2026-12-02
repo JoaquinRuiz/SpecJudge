@@ -208,8 +208,10 @@ Copilot's path-specific instructions are the one source that is *filtered* rathe
 each file's `applyTo` glob says which files it governs, so only the ones matching something the
 repository already contains — or something `plan.md` and `tasks.md` say will be created — are used.
 Every file considered is reported with the reason, included or not, so a glob that matches nothing
-is visible instead of silent. Set `sources.instructions: all` in `data/rating-rules.yaml` to read
-them all regardless, which is the right setting for a feature so new that nothing matches yet.
+is visible instead of silent. A match can still miss the cap: the file is left unread and reported
+with `included: false`. Set `sources.instructions: all` in `data/rating-rules.yaml` to read
+them all regardless of `applyTo`, which is the right setting for a feature so new that nothing
+matches yet. It does not raise the cap.
 
 So you do not need a full Spec-Driven Development setup to get an answer. A repository with only
 an `AGENTS.md` gets a **floor** — how much model this codebase asks for before anyone writes a
