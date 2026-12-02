@@ -72,10 +72,13 @@ working.
 - `included` — whether its content reached the judge
 - `reason` — why, in prose. Open-ended: show it, do not branch on it.
 
-The field exists because the two ways this can go wrong look identical from outside.
+The field exists because the ways this can go wrong look identical from outside.
 An `applyTo` that matches nothing and a file that was never discovered both produce
 the same result — no extra context — and only the reason distinguishes a wrong glob
-from a task list that never names the file it creates.
+from a task list that never names the file it creates. A file can also match and
+still be left out when the context-file cap is full. That one is `included: false`
+too, and its reason names `sources.max_context_files`. `included` means the content
+reached the judge, not merely that the glob matched.
 
 Absent rather than empty in payloads from releases before 1.3; an empty array means
 the project has no instruction files.

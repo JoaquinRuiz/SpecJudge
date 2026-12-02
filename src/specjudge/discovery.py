@@ -94,14 +94,16 @@ _GIT_TIMEOUT_SECONDS = 10
 
 MAX_DEPTH = 4
 MAX_CONTEXT_FILES = 12
-# Reserved room, so neither kind can starve the other. The remainder of the cap is
-# filled from whichever kind has files left over.
+# Declared reservations. They sum to 16, more than the default cap of 12, so
+# `_reservation_rooms` scales them when they do not fit and keeps these numbers
+# when the cap is at least their sum. Spare slots still go to whichever kind has
+# files left over.
 _RESERVED_AGENT_FILES = 8
 _RESERVED_ADRS = 4
-# Instruction files are already filtered by `applyTo` before they reach the cap, so
-# the ones that arrive are relevant by construction and a small reservation is
-# enough. It exists so a repository with many of them cannot push out its AGENTS.md
-# — and vice versa.
+# Instruction files are already filtered by `applyTo` before they reach the cap,
+# so the ones that arrive are relevant by construction. The share exists so a full
+# set of agent files and ADRs cannot push them out, and so a stack of instruction
+# files cannot push the other kinds out either.
 _RESERVED_INSTRUCTIONS = 4
 
 
@@ -218,6 +220,39 @@ def _walked_paths(project_path: Path) -> list[str]:
     return paths
 
 
+def _reservation_rooms(max_files: int) -> tuple[int, int, int]:
+    """Guaranteed slots for agent files, ADRs and instruction files.
+
+    The declared reservations are 8, 4 and 4. Giving them out in that order
+    against the default cap of 12 spends the whole cap before instruction files
+    are considered, so a repository that fills the first two kinds reads none of
+    the third — the only kind already filtered for relevance. Scale the three
+    shares so they sum to the cap (largest remainder). When the cap is at least
+    their sum, the declared numbers stand and the overflow still fills whatever
+    is left, as before. A cap smaller than three kinds cannot seat all of them;
+    the earlier kinds keep the seats that do not divide evenly.
+    """
+    weights = (_RESERVED_AGENT_FILES, _RESERVED_ADRS, _RESERVED_INSTRUCTIONS)
+    if max_files <= 0:
+        return (0, 0, 0)
+    if sum(weights) <= max_files:
+        return weights
+
+    total = sum(weights)
+    rooms = [weight * max_files // total for weight in weights]
+    spare = max_files - sum(rooms)
+    # Largest remainder first. Equal remainders keep the earlier kind, which is
+    # the order the files are discovered in.
+    order = sorted(
+        range(len(weights)),
+        key=lambda index: (weights[index] * max_files % total, -index),
+        reverse=True,
+    )
+    for index in order[:spare]:
+        rooms[index] += 1
+    return (rooms[0], rooms[1], rooms[2])
+
+
 def _apply_cap(
     agent_files: list[tuple[str, Path]],
     adrs: list[tuple[str, Path]],
@@ -225,12 +260,11 @@ def _apply_cap(
     max_files: int,
 ) -> tuple[list[tuple[str, Path]], list[tuple[str, Path]]]:
     """Split into what is read and what is dropped, honouring every reservation."""
-    agent_room = min(_RESERVED_AGENT_FILES, max_files)
-    adr_room = min(_RESERVED_ADRS, max(0, max_files - agent_room))
-    instruction_room = min(_RESERVED_INSTRUCTIONS, max(0, max_files - agent_room - adr_room))
+    agent_room, adr_room, instruction_room = _reservation_rooms(max_files)
 
     kept = agent_files[:agent_room] + adrs[:adr_room] + instructions[:instruction_room]
-    spare = max_files - len(kept)
+    # A non-positive cap has no spare. A negative slice would keep almost every file.
+    spare = max(0, max_files - len(kept))
     leftover = agent_files[agent_room:] + adrs[adr_room:] + instructions[instruction_room:]
     kept += leftover[:spare]
 

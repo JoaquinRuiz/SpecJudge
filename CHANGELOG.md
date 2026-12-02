@@ -9,6 +9,16 @@ Entries before 0.1.4 were reconstructed from the git tags and the GitHub release
 
 ## [Unreleased]
 
+### Fixed
+
+- **Instruction files keep a share of the context-file cap** ([#44]). The reserved
+  slots were 8 agent files, 4 ADRs and 4 instruction files, 16 against a default
+  cap of 12, so handing them out in order left the last kind with nothing whenever
+  the first two were full. A matching `.instructions.md` was then left unread
+  while `instructions_considered` still said `included: true`. The three shares
+  are scaled to the cap, and a file the cap leaves out is reported as not included,
+  with a reason that names `sources.max_context_files`.
+
 ## [0.8.0] - 2026-12-02
 
 A release about what a price comparison is allowed to claim. SpecJudge compared models on
