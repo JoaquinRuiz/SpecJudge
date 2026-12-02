@@ -25,15 +25,15 @@ CRUD web app, is included in this repo so you can run it yourself:
 ```console
 $ specjudge examples/task-manager
 
-                   Model comparison (SpecJudge) - judge: devstral-small-2                   
-┏━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┓
-┃    ┃ Model                         ┃ Rating   ┃ Price                       ┃ Priced on  ┃
-┡━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━┩
-│ 🥇 │ Mistral Small 3.2 24B (local) │ good     │ open-source/free            │ 2026-11-04 │
-│ 🥈 │ Gemma 4 26B MoE               │ good     │ 0.26 out / 0.09 in USD/1M   │ 2026-11-04 │
-│ 🥉 │ DeepSeek V4 Flash             │ good     │ 0.28 out / 0.14 in USD/1M   │ 2026-08-10 │
-│    │ Claude Fable 5                │ overkill │ 50.00 out / 10.00 in USD/1M │ 2026-08-10 │
-└────┴───────────────────────────────┴──────────┴─────────────────────────────┴────────────┘
+                  Model comparison (SpecJudge) - judge: devstral-small-2                   
+┏━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┓
+┃    ┃ Model                         ┃ Rating   ┃ Price                      ┃ Priced on  ┃
+┡━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━┩
+│ 🥇 │ Mistral Small 3.2 24B (local) │ good     │ open-source/free           │ 2026-11-04 │
+│ 🥈 │ Gemma 4 26B MoE               │ good     │ 0.30 out / 0.09 in USD/1M  │ 2026-12-02 │
+│ 🥉 │ Claude Haiku 5.5              │ good     │ 0.50 out / 0.10 in USD/1M  │ 2026-12-02 │
+│    │ Claude Fable 5.2              │ overkill │ 40.00 out / 8.00 in USD/1M │ 2026-12-02 │
+└────┴───────────────────────────────┴──────────┴────────────────────────────┴────────────┘
 
 🥇 Gold: Mistral Small 3.2 24B (local)
    Mistral Small 3.2 24B (local) is a good fit for this project. Right-sized: capability 
@@ -43,17 +43,17 @@ capability=medium -> good).
    Gemma 4 26B MoE is a good fit for this project. Right-sized: capability matches demand 
 exactly in every dimension. Deciding dimension: 'reasoning' (demand=medium, 
 capability=medium -> good).
-🥉 Bronze: DeepSeek V4 Flash
-   DeepSeek V4 Flash is a good fit for this project. Right-sized: capability matches demand 
+🥉 Bronze: Claude Haiku 5.5
+   Claude Haiku 5.5 is a good fit for this project. Right-sized: capability matches demand 
 exactly in every dimension. Deciding dimension: 'reasoning' (demand=medium, 
 capability=medium -> good).
 
 Read: constitution, spec, tasks
 ```
 
-Abridged: the real run scores all 37 models in the catalog and lists every one of them. Prices and ratings above are generated from [`data/models.yaml`](./data/models.yaml), so they cannot go stale silently.
+Abridged: the real run scores all 40 models in the catalog and lists every one of them. Prices and ratings above are generated from [`data/models.yaml`](./data/models.yaml), so they cannot go stale silently.
 
-**Mistral Small 3.2 24B (local)** is right-sized for this project and costs nothing per token — it runs on your own hardware. **Claude Fable 5**, the priciest option this project does not need, bills $50.00/M output, $10.00/M input. If you would rather not self-host, the cheapest hosted model that still fits is **Gemma 4 26B MoE** at $0.26/M output, $0.09/M input — **192× cheaper on output** than reaching for the frontier.
+**Mistral Small 3.2 24B (local)** is right-sized for this project and costs nothing per token — it runs on your own hardware. **Claude Fable 5.2**, the priciest option this project does not need, bills $40.00/M output, $8.00/M input. If you would rather not self-host, the cheapest hosted model that still fits is **Gemma 4 26B MoE** at $0.30/M output, $0.09/M input — **133× cheaper on output** than reaching for the frontier.
 <!-- END generated-example -->
 
 The demand profile was estimated once by a local judge and pinned, so this example is

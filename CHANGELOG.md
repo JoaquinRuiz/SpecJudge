@@ -9,6 +9,27 @@ Entries before 0.1.4 were reconstructed from the git tags and the GitHub release
 
 ## [Unreleased]
 
+### Changed
+
+- **Catalog brought up to date** (2026-12-02). Every hosted price was re-read from the
+  provider's own pricing page; OpenAI's refuses automated reads, so its five models are checked
+  against OpenRouter instead, as are the hosted open-weight models with no first-party API.
+  - **Successors replace their predecessors**: Claude Fable 5.2, Opus 5.5, Sonnet 5.5 and
+    Haiku 5.5; Gemini 3.8 Flash; GLM-5.4 (in place of GLM-5.1); Kimi K3.1 Pro; Qwen4 Max;
+    Mistral Large 4 (Large 3 was deprecated on 2026-10-31). Each carries its predecessor's
+    capability levels, and says so in its notes: they are not re-assessed.
+  - **New**: Gemini 4 Carbon, Neon and Hydrogen, rated by their place in the family rather
+    than measured.
+  - **DeepSeek V4 Flash was retired** and is now DeepSeek V4.1 Flash. DeepSeek bills peak and
+    off-peak hours at different rates; the catalog carries the peak rate, the conservative
+    one, with off-peak in the notes. That is $1.20/M output against $0.28 before, and the
+    V4 Pro peak rate rises in the same way.
+  - **Mistral Large 3 had been listed at a placeholder** that was the price of the 2024
+    Mistral Large.
+  - **Gemini 3.8 Flash is listed at its 2027 rate.** It bills half that until 2026-12-31,
+    and a catalog that goes stale on 1 January without the freshness check noticing would be
+    the worse error.
+
 ## [0.7.1] - 2026-11-04
 
 A release about things that were quietly wrong. A field that came back empty from the CLI for

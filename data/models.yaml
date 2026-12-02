@@ -20,8 +20,8 @@ dimensions:
 
 models:
   # ---------------------------------------------------------------- Anthropic
-  - id: claude-fable-5
-    name: Claude Fable 5
+  - id: claude-fable-5-2
+    name: Claude Fable 5.2
     family: Claude
     open_source: false
     provider: Anthropic
@@ -30,17 +30,18 @@ models:
       size: top
       domain_specialization: top
     price:
-      input_per_million: 10.00
-      output_per_million: 50.00
+      input_per_million: 8.00
+      output_per_million: 40.00
       currency: USD
-      pricing_date: 2026-08-10
+      pricing_date: 2026-12-02
     notes: >
-      Anthropic's most capable widely released model, aimed at long-running
-      agents and the most demanding reasoning. 1M context, 128K max output.
-      Thinking is always on. Only worth it when Opus 5 falls short.
+      Anthropic's most capable widely released model, for the most demanding
+      reasoning and long-horizon agentic work. 1M context, 128K max output; thinking
+      is always on. Succeeds Fable 5 and 5.1 ($10/$50, both still served) at a
+      lower price. Capabilities carried over from Fable 5, not re-assessed.
 
-  - id: claude-opus-5
-    name: Claude Opus 5
+  - id: claude-opus-5-5
+    name: Claude Opus 5.5
     family: Claude
     open_source: false
     provider: Anthropic
@@ -49,16 +50,17 @@ models:
       size: top
       domain_specialization: top
     price:
-      input_per_million: 5.00
-      output_per_million: 25.00
+      input_per_million: 4.00
+      output_per_million: 20.00
       currency: USD
-      pricing_date: 2026-08-10
+      pricing_date: 2026-12-02
     notes: >
-      Frontier tier for complex agentic coding and enterprise work, at half the
-      cost of Fable 5. Supersedes Opus 4.8 at the same price. 1M context.
+      Current Opus, succeeding Opus 5 ($5/$25, still served) at a lower price.
+      1M context, 128K max output; thinking cannot be disabled. Capabilities
+      carried over from Opus 5, not re-assessed.
 
-  - id: claude-sonnet-5
-    name: Claude Sonnet 5
+  - id: claude-sonnet-5-5
+    name: Claude Sonnet 5.5
     family: Claude
     open_source: false
     provider: Anthropic
@@ -70,13 +72,13 @@ models:
       input_per_million: 2.00
       output_per_million: 10.00
       currency: USD
-      pricing_date: 2026-08-10
+      pricing_date: 2026-12-02
     notes: >
-      Near-Opus quality on coding and agentic work at Sonnet cost. 1M context.
-      Introductory pricing of $2.00/$10.00 applies through 2026-08-31.
+      Current Sonnet, a direct upgrade on Sonnet 5 at the same price. 1M context,
+      128K max output. Capabilities carried over from Sonnet 5, not re-assessed.
 
-  - id: claude-haiku-4-5
-    name: Claude Haiku 4.5
+  - id: claude-haiku-5-5
+    name: Claude Haiku 5.5
     family: Claude
     open_source: false
     provider: Anthropic
@@ -85,11 +87,14 @@ models:
       size: medium
       domain_specialization: medium
     price:
-      input_per_million: 1.00
-      output_per_million: 5.00
+      input_per_million: 0.10
+      output_per_million: 0.50
       currency: USD
-      pricing_date: 2026-08-10
-    notes: Fastest and most cost-effective Anthropic tier. 200K context.
+      pricing_date: 2026-12-02
+    notes: >
+      Current Haiku, succeeding Haiku 4.5 ($1/$5) at a tenth of the price. Rate
+      shown is for prompts up to 100K tokens; above that it bills $0.50/$2.50.
+      1M context. Capabilities carried over from Haiku 4.5, not re-assessed.
 
   # ------------------------------------------------------------------- OpenAI
   - id: gpt-5-6-sol
@@ -105,7 +110,7 @@ models:
       input_per_million: 5.00
       output_per_million: 30.00
       currency: USD
-      pricing_date: 2026-08-10
+      pricing_date: 2026-12-02
     notes: >
       OpenAI's flagship tier (GPT-5.6 family, GA 2026-07-09). 1M context.
       Long-context pricing rises to $10.00/$45.00 above ~272K input tokens.
@@ -123,7 +128,7 @@ models:
       input_per_million: 2.00
       output_per_million: 12.00
       currency: USD
-      pricing_date: 2026-08-10
+      pricing_date: 2026-11-13
     notes: Mid tier of the GPT-5.6 family. 1M context.
 
   - id: gpt-5-6-luna
@@ -139,7 +144,7 @@ models:
       input_per_million: 0.20
       output_per_million: 1.20
       currency: USD
-      pricing_date: 2026-08-10
+      pricing_date: 2026-11-13
     notes: Entry tier of the GPT-5.6 family. 1M context.
 
   - id: gpt-5-4-mini
@@ -155,7 +160,7 @@ models:
       input_per_million: 0.75
       output_per_million: 4.50
       currency: USD
-      pricing_date: 2026-08-10
+      pricing_date: 2026-11-13
     notes: Low-cost tier of OpenAI's ladder; previous generation but far cheaper.
 
   - id: gpt-5-4-nano
@@ -171,10 +176,68 @@ models:
       input_per_million: 0.20
       output_per_million: 1.25
       currency: USD
-      pricing_date: 2026-08-10
+      pricing_date: 2026-11-13
     notes: Budget floor of OpenAI's ladder; suitable only for simple, scoped work.
 
   # ------------------------------------------------------------------- Google
+  - id: gemini-4-carbon
+    name: Gemini 4 Carbon
+    family: Gemini
+    open_source: false
+    provider: Google
+    capabilities:
+      reasoning: top
+      size: top
+      domain_specialization: top
+    price:
+      input_per_million: 4.00
+      output_per_million: 20.00
+      currency: USD
+      pricing_date: 2026-12-02
+    notes: >
+      Google's most capable reasoning model, for complex software engineering and
+      multi-step agents. 1M context; cached input $0.20/M. Rated by its place at
+      the top of the family, not measured. Gemini 4 Argon bills the same and is
+      pitched as the faster, leaner variant, so it is not listed separately.
+
+  - id: gemini-4-neon
+    name: Gemini 4 Neon
+    family: Gemini
+    open_source: false
+    provider: Google
+    capabilities:
+      reasoning: high
+      size: top
+      domain_specialization: high
+    price:
+      input_per_million: 3.00
+      output_per_million: 15.00
+      currency: USD
+      pricing_date: 2026-12-02
+    notes: >
+      Mid-priced Gemini 4, built for repository and terminal coding and agentic
+      work. 1M context; cached input $0.15/M. Rated by its place in the family,
+      not measured.
+
+  - id: gemini-4-hydrogen
+    name: Gemini 4 Hydrogen
+    family: Gemini
+    open_source: false
+    provider: Google
+    capabilities:
+      reasoning: high
+      size: high
+      domain_specialization: medium
+    price:
+      input_per_million: 1.50
+      output_per_million: 7.50
+      currency: USD
+      pricing_date: 2026-12-02
+    notes: >
+      The efficient Gemini 4 workhorse for everyday coding and agentic workflows.
+      1M context; cached input $0.075/M; the only Gemini 4 with a free tier.
+      Rated by its place in the family, not measured.
+
   - id: gemini-3-1-pro
     name: Gemini 3.1 Pro
     family: Gemini
@@ -188,13 +251,13 @@ models:
       input_per_million: 2.00
       output_per_million: 12.00
       currency: USD
-      pricing_date: 2026-08-10
+      pricing_date: 2026-11-13
     notes: >
       Google's flagship tier. Long-context pricing rises to $4.00/$18.00 above
       200K tokens — the rate here is the standard band.
 
-  - id: gemini-3-6-flash
-    name: Gemini 3.6 Flash
+  - id: gemini-3-8-flash
+    name: Gemini 3.8 Flash
     family: Gemini
     open_source: false
     provider: Google
@@ -206,11 +269,12 @@ models:
       input_per_million: 1.50
       output_per_million: 7.50
       currency: USD
-      pricing_date: 2026-08-10
+      pricing_date: 2026-12-02
     notes: >
-      Released 2026-07-21; beats Gemini 3.1 Pro on coding at a lower rate.
-      Flat pricing at any context length. Supersedes Gemini 3.5 Flash
-      ($1.50/$9.00), which it matches on input and undercuts on output.
+      Google's most capable Flash model, succeeding Gemini 3.6 Flash (now listed
+      as previous generation, same rates). The rate shown is the one that applies
+      from 2027-01-01; until 2026-12-31 it bills half that, $0.75/$3.75.
+      Capabilities carried over from 3.6 Flash, not re-assessed.
 
   - id: gemini-3-flash
     name: Gemini 3 Flash
@@ -225,7 +289,7 @@ models:
       input_per_million: 0.50
       output_per_million: 3.00
       currency: USD
-      pricing_date: 2026-08-10
+      pricing_date: 2026-11-13
     notes: Previous-generation Flash; still available and notably cheaper.
 
   - id: gemini-3-5-flash-lite
@@ -241,7 +305,7 @@ models:
       input_per_million: 0.30
       output_per_million: 2.50
       currency: USD
-      pricing_date: 2026-08-10
+      pricing_date: 2026-11-13
     notes: Current Flash-Lite generation; high-volume tier.
 
   - id: gemini-3-1-flash-lite
@@ -257,7 +321,7 @@ models:
       input_per_million: 0.25
       output_per_million: 1.50
       currency: USD
-      pricing_date: 2026-08-10
+      pricing_date: 2026-11-13
     notes: >
       Google's budget floor. Previous Flash-Lite generation, still available and
       cheaper than 3.5 Flash-Lite.
@@ -468,28 +532,30 @@ models:
       input_per_million: 1.40
       output_per_million: 4.40
       currency: USD
-      pricing_date: 2026-08-10
+      pricing_date: 2026-11-13
     notes: >
       Z.ai's flagship; strong coding capability at well below Western
       frontier-tier pricing. Cached input drops to $0.26/M.
 
-  - id: glm-5-1
-    name: GLM-5.1
+  - id: glm-5-4
+    name: GLM-5.4
     family: GLM
-    open_source: true
+    open_source: false
     provider: Z.ai
     capabilities:
       reasoning: high
       size: high
-      domain_specialization: medium
+      domain_specialization: high
     price:
       input_per_million: 1.40
       output_per_million: 4.40
       currency: USD
-      pricing_date: 2026-08-10
+      pricing_date: 2026-12-02
     notes: >
-      Previous flagship, priced level with GLM-5.2 on Z.ai's own page — so it is
-      only worth choosing where 5.2 is unavailable, not to save money.
+      Z.ai's newest flagship (released 2026-12-02), with native vision; priced
+      level with GLM-5.3, 5.2 and 5.1 on Z.ai's own page. Cached input $0.26/M.
+      Open-weight status not yet verified, so marked closed until it is.
+      Capabilities carried over from GLM-5.2, not re-assessed.
 
   - id: glm-4-7
     name: GLM-4.7
@@ -504,7 +570,7 @@ models:
       input_per_million: 0.60
       output_per_million: 2.20
       currency: USD
-      pricing_date: 2026-08-10
+      pricing_date: 2026-11-13
     notes: Solid mid tier. Cached input as low as $0.11/M.
 
   - id: glm-4-5-air
@@ -520,7 +586,7 @@ models:
       input_per_million: 0.20
       output_per_million: 1.10
       currency: USD
-      pricing_date: 2026-08-10
+      pricing_date: 2026-11-13
     notes: Budget tier of the GLM line.
 
   - id: glm-4-7-flash
@@ -536,7 +602,7 @@ models:
       input_per_million: 0.00
       output_per_million: 0.00
       currency: USD
-      pricing_date: 2026-08-10
+      pricing_date: 2026-11-13
     notes: >
       Listed at $0 for input and output on Z.ai's free tier (rate limits apply).
       Being free, it wins the value comparison outright on any project whose
@@ -547,8 +613,8 @@ models:
   # GPU time rather than per-token. The rates below are representative hosted
   # API prices; substitute your provider's rate if you host elsewhere.
 
-  - id: deepseek-v4-flash
-    name: DeepSeek V4 Flash
+  - id: deepseek-v4-1-flash
+    name: DeepSeek V4.1 Flash
     family: DeepSeek
     open_source: true
     provider: DeepSeek
@@ -557,13 +623,16 @@ models:
       size: medium
       domain_specialization: medium
     price:
-      input_per_million: 0.14
-      output_per_million: 0.28
+      input_per_million: 0.30
+      output_per_million: 1.20
       currency: USD
-      pricing_date: 2026-08-10
+      pricing_date: 2026-12-02
     notes: >
-      Among the cheapest hosted APIs available; open weights, 1M context.
-      Cached input drops to $0.0028/M.
+      Served as `deepseek-flash`; replaces V4 Flash, which DeepSeek retired (the
+      old name now routes here). Rate shown is DeepSeek's PEAK rate, 01:00-04:00
+      and 06:00-10:00 UTC on weekdays; every other hour bills half, $0.15/$0.60.
+      Cached input $0.006/M at peak. Capabilities carried over from V4 Flash,
+      not re-assessed.
 
   - id: deepseek-v4-pro
     name: DeepSeek V4 Pro
@@ -575,16 +644,17 @@ models:
       size: high
       domain_specialization: medium
     price:
-      input_per_million: 0.435
-      output_per_million: 0.87
+      input_per_million: 1.32
+      output_per_million: 3.96
       currency: USD
-      pricing_date: 2026-08-10
+      pricing_date: 2026-12-02
     notes: >
-      MIT-licensed open weights, 1M context, strong on code and math. Supersedes
-      DeepSeek V3. Cached input drops to $0.0036/M.
+      MIT-licensed open weights, 1M context, strong on code and math. Rate shown
+      is DeepSeek's PEAK rate (01:00-04:00 and 06:00-10:00 UTC on weekdays); every
+      other hour bills half, $0.66/$1.98. Cached input $0.044/M at peak.
 
-  - id: kimi-k3
-    name: Kimi K3
+  - id: kimi-k3-1-pro
+    name: Kimi K3.1 Pro
     family: Kimi
     open_source: true
     provider: Moonshot AI
@@ -593,14 +663,14 @@ models:
       size: top
       domain_specialization: high
     price:
-      input_per_million: 3.00
-      output_per_million: 15.00
+      input_per_million: 2.00
+      output_per_million: 10.00
       currency: USD
-      pricing_date: 2026-08-10
+      pricing_date: 2026-12-02
     notes: >
-      Released 2026-07-16. 2.8T-param open-weight MoE with native vision and a
-      1M context window; flat pricing at any context length (no long-context
-      premium). Cached input drops to $0.30/M.
+      Moonshot's open-weight flagship, a post-trained successor to Kimi K3
+      ($3/$15, still served) at a lower price. 1M context; cached input $0.20/M.
+      Capabilities carried over from K3, not re-assessed.
 
   - id: gemma-4-31b
     name: Gemma 4 31B
@@ -615,7 +685,7 @@ models:
       input_per_million: 0.20
       output_per_million: 0.40
       currency: USD
-      pricing_date: 2026-11-04
+      pricing_date: 2026-12-02
     notes: >
       Apache 2.0 open weights (Google DeepMind). Very strong reasoning for its
       size — among the top-ranked open models — but a 31B dense model is limited
@@ -632,16 +702,16 @@ models:
       size: medium
       domain_specialization: medium
     price:
-      input_per_million: 0.087
-      output_per_million: 0.26
+      input_per_million: 0.09
+      output_per_million: 0.30
       currency: USD
-      pricing_date: 2026-11-04
+      pricing_date: 2026-12-02
     notes: >
       Apache 2.0 open weights; Mixture-of-Experts (3.8B active per token), so it
       is cheap to run for its capability. Rate shown is OpenRouter hosted.
 
-  - id: qwen3-7-max
-    name: Qwen3.7 Max
+  - id: qwen4-max
+    name: Qwen4 Max
     family: Qwen
     open_source: false
     provider: Alibaba
@@ -650,14 +720,15 @@ models:
       size: high
       domain_specialization: high
     price:
-      input_per_million: 1.25
-      output_per_million: 3.75
+      input_per_million: 1.50
+      output_per_million: 4.50
       currency: USD
-      pricing_date: 2026-08-10
+      pricing_date: 2026-12-02
     notes: >
-      Top of the Qwen line; strong capability at open-weight pricing. The figure
-      above is a 50% promotion on the International (Singapore) endpoint; list
-      price is $2.50/$7.50, and the Mainland endpoint is cheaper still.
+      Flagship of the Qwen4 series; text, image and video input, 1M context,
+      reasoning on by default. International (Singapore) list price, flat to 1M
+      input. Replaces Qwen3.7 Max, whose 50% promotion is no longer shown (list
+      $2.50/$7.50). Capabilities carried over from Qwen3.7 Max, not re-assessed.
 
   # The two entries below carry a date (the constitution requires one on every
   # entry) but their figures are LESS RELIABLE than the rest: cost depends on the
@@ -676,26 +747,28 @@ models:
       input_per_million: 0.10
       output_per_million: 0.30
       currency: USD
-      pricing_date: 2026-11-04
+      pricing_date: 2026-12-02
     notes: >
       Open weights; free to self-host (cost is GPU time). Rate shown is
       OpenRouter hosted — it replaces a placeholder that was never a real quote,
       and was twice the actual price.
 
-  - id: mistral-large-3
-    name: Mistral Large 3
+  - id: mistral-large-4
+    name: Mistral Large 4
     family: Mistral
-    open_source: true
+    open_source: false
     provider: Mistral AI
     capabilities:
       reasoning: high
       size: high
       domain_specialization: medium
     price:
-      input_per_million: 2.00
-      output_per_million: 6.00
+      input_per_million: 0.70
+      output_per_million: 2.10
       currency: USD
-      pricing_date: 2026-08-10
+      pricing_date: 2026-12-02
     notes: >
-      Apache 2.0 open weights. PLACEHOLDER RATE — the real price depends on your
-      hosting provider. Substitute your provider's rate and update pricing_date.
+      Mistral's frontier model and the named successor to Mistral Large 3, which
+      was deprecated on 2026-10-31 and retires on 2027-04-30. 1M context; cached
+      input $0.07/M. Licence of the weights not verified, so marked closed until
+      it is. Capabilities carried over from Large 3, not re-assessed.
