@@ -121,8 +121,14 @@ uv run specjudge --help
 ```
 </details>
 
-📺 Prefer to watch? There's a
-[walkthrough on YouTube](https://www.youtube.com/watch?v=T53zvm08zUg) — in Spanish.
+📺 Prefer to watch? There's a walkthrough on YouTube — in Spanish.
+
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=T53zvm08zUg">
+    <img src="https://img.youtube.com/vi/T53zvm08zUg/maxresdefault.jpg" width="640"
+         alt="SpecJudge walkthrough on YouTube: Deja de usar el modelo más CARO para todo">
+  </a>
+</p>
 
 ## Roadmap
 
