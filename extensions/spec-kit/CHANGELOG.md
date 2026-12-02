@@ -8,6 +8,14 @@ points at. Keeping an independent number would mean a release tag of its own for
 change. One number for the whole repository is the cheaper answer, and the cost is that
 this one moves when SpecJudge moves even if nothing here changed.
 
+## [0.8.0] - 2026-12-02
+
+### Changed
+
+- Nothing here moved. The number follows SpecJudge, which now compares prices at an explicit
+  input:output ratio and refreshed its catalog. The `--json` fields the command reads are
+  unchanged; schema 1.4 only adds fields.
+
 ## [0.7.1] - 2026-11-04
 
 ### Changed

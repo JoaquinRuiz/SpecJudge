@@ -9,6 +9,15 @@ Entries before 0.1.4 were reconstructed from the git tags and the GitHub release
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-02
+
+A release about what a price comparison is allowed to claim. SpecJudge compared models on
+output price alone, which is the reading that flatters cheap models most and matches agent
+workloads least, since agents spend most of their tokens on input. It now compares them at an
+explicit input:output ratio, prints that ratio wherever it is used, and still declines to turn
+it into a project estimate, because the specs cannot say how many tokens the work will take.
+The catalog is also brought up to date, after its freshness check failed on `main`.
+
 ### Changed
 
 - **Prices are compared at an explicit input:output ratio** ([#41], raised by [@lweis-83]).
@@ -50,6 +59,14 @@ Entries before 0.1.4 were reconstructed from the git tags and the GitHub release
 - **`--json` schema 1.4**: `input_output_ratio` and `price.blended_per_million`, both
   additive. `Price.blended(ratio)` and `Price.cost_key(ratio)` in the Python API;
   `Price.sort_key` keeps its old meaning.
+
+### Known issues
+
+- In a repository with 8 or more agent-context files and 4 or more ADRs, path-specific
+  `.instructions.md` files are left out by the context-file cap, while
+  `instructions_considered` still reports them as `included: true` ([#44]). This has been
+  the case since 0.6.0. Until it is fixed, raise `sources.max_context_files` in
+  `data/rating-rules.yaml` to make room.
 
 ## [0.7.1] - 2026-11-04
 
@@ -884,7 +901,8 @@ community-maintained catalog by how well each model **fits** the job.
 - Explicit degradation with distinct exit codes when project data is insufficient,
   the judge is unavailable, or the catalog is empty.
 
-[Unreleased]: https://github.com/JoaquinRuiz/SpecJudge/compare/v0.7.1...HEAD
+[Unreleased]: https://github.com/JoaquinRuiz/SpecJudge/compare/v0.8.0...HEAD
+[0.8.0]: https://github.com/JoaquinRuiz/SpecJudge/compare/v0.7.1...v0.8.0
 [0.7.1]: https://github.com/JoaquinRuiz/SpecJudge/compare/v0.7.0...v0.7.1
 [0.7.0]: https://github.com/JoaquinRuiz/SpecJudge/compare/v0.6.1...v0.7.0
 [0.6.1]: https://github.com/JoaquinRuiz/SpecJudge/compare/v0.6.0...v0.6.1
@@ -940,3 +958,4 @@ community-maintained catalog by how well each model **fits** the job.
 [#4]: https://github.com/JoaquinRuiz/SpecJudge/issues/4
 [#38]: https://github.com/JoaquinRuiz/SpecJudge/issues/38
 [#41]: https://github.com/JoaquinRuiz/SpecJudge/issues/41
+[#44]: https://github.com/JoaquinRuiz/SpecJudge/issues/44
