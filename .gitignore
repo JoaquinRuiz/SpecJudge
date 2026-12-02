@@ -101,3 +101,7 @@ desktop.ini
 tmp/
 scratch/
 dist/
+
+# ------------------------------------------------------------------- Demo site
+# Built by scripts/render_demo.py and published by .github/workflows/pages.yml.
+/site/
