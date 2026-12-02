@@ -193,3 +193,25 @@ def test_the_report_shows_the_budget_envelope():
 
 def test_the_envelope_section_is_absent_without_one():
     assert "Budget envelope" not in render_html(_comp())
+
+
+def test_the_filter_only_counts_and_hides_model_rows():
+    """The envelope table has rows too, and they are not models.
+
+    `tbody tr` used to select every table on the page: the count read "44 models"
+    for a 40-model catalog, and filtering by family hid the envelope's rows, which
+    carry no family. The script is scoped to the models table now.
+    """
+    comp = _comp()
+    comp.envelope = Envelope(
+        execution_model=ExecutionModel.SINGLE,
+        default_demand={"reasoning": "medium"},
+        peak_demand={"reasoning": "medium"},
+        constraints=[Constraint("reasoning", "medium", "S:FR-001", "MUST hold", True)],
+        escalations=[],
+    )
+    html = render_html(comp)
+    assert '<table id="models">' in html
+    script = html[html.index("<script>") :]
+    assert "querySelectorAll('#models tbody tr')" in script
+    assert "querySelectorAll('tbody tr')" not in script

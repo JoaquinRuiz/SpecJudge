@@ -141,7 +141,7 @@
   </div>
 
   <div class="scroll">
-  <table>
+  <table id="models">
     <thead>
       <tr><th></th><th>Model</th><th>Rating</th><th>Price /1M (out / in)</th><th>Blended @ {{ input_output_ratio }}</th><th>Priced on</th></tr>
     </thead>
@@ -248,7 +248,7 @@
 <script>
 // Plain inline JS: the report must stay self-contained and load nothing.
 (function () {
-  var rows = Array.prototype.slice.call(document.querySelectorAll('tbody tr'));
+  var rows = Array.prototype.slice.call(document.querySelectorAll('#models tbody tr'));
   var famChips = Array.prototype.slice.call(document.querySelectorAll('#family-chips .chip'));
   var ossChip = document.getElementById('oss-chip');
   var count = document.getElementById('count');
