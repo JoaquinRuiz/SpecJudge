@@ -14,6 +14,8 @@ fits the job — before you spend a single token implementing it.
 [![Local-first](https://img.shields.io/badge/local--first-local%20judge%20by%20default-brightgreen.svg)](#privacy)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#contributing)
 
+**[▶ Live demo](https://joaquinruiz.github.io/SpecJudge/)** — the real comparison matrix for the example project below, rebuilt from the current catalog.
+
 </div>
 
 ---
