@@ -269,3 +269,36 @@ def test_a_project_without_instructions_reports_nothing(tmp_path):
     _project(tmp_path)
     analysis = read_project(tmp_path, load_rules())
     assert analysis.instructions == []
+
+
+def test_files_left_out_by_the_cap_are_not_reported_as_included(tmp_path):
+    """A match means the file applied. It does not mean the cap had room for it (#44)."""
+    _project(tmp_path)
+    _write(tmp_path, "AGENTS.md", "# Root\n\n- One style.\n")
+    for i in range(7):
+        _write(tmp_path, f"packages/pkg{i}/AGENTS.md", f"# Package {i}\n\n- Local rules.\n")
+    for i in range(4):
+        _write(tmp_path, f"docs/adr/{i + 1:04d}-decision.md", f"# {i}\n\n- Decided.\n")
+    for i in range(5):
+        _instructions(tmp_path, f"rule{i}.instructions.md", "**", f"Rule {i} applies here.\n")
+
+    analysis = read_project(tmp_path, load_rules())
+    read_names = {
+        Path(artifact.path).name
+        for artifact in analysis.artifacts
+        if artifact.type == "instructions"
+    }
+    # 8 agent files, 4 ADRs and 5 matching instruction files. The default cap
+    # scales to 6, 3 and 3, so two instruction files are the ones left out.
+    assert len(read_names) == 3
+
+    capped = [item for item in analysis.instructions if "context-file cap" in item.reason]
+    assert len(capped) == 2
+    for item in capped:
+        assert item.included is False
+        assert item.reason == (
+            "matched, but left out by the context-file cap (sources.max_context_files)"
+        )
+        assert Path(item.path).name not in read_names
+    assert any(item.included for item in analysis.instructions)
+    assert not any("sources.instructions: all" in warning for warning in analysis.warnings)
