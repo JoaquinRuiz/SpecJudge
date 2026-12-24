@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="https://raw.githubusercontent.com/JoaquinRuiz/SpecJudge/main/docs/assets/header.jpg" alt="A row of metal blocks of graduated sizes floats above a blueprint. Only one block fits the slot cut into it exactly, and annotation lines link the slot's edges to highlighted lines of the blueprint." width="100%">
+
 # 🧑‍⚖️ SpecJudge
 
 **Stop guessing which AI model to use. Ask your specs.**
