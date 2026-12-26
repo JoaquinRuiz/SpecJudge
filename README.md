@@ -35,9 +35,9 @@ $ specjudge examples/task-manager
 ┃    ┃ Model                         ┃ Rating   ┃ out / in         ┃   @ 5:1 ┃ Priced on  ┃
 ┡━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━━━┩
 │ 🥇 │ Mistral Small 3.2 24B (local) │ good     │ open-source/free │       — │ 2026-11-04 │
-│ 🥈 │ Gemma 4 26B MoE               │ good     │ 0.30 / 0.09 USD  │    0.12 │ 2026-12-02 │
-│ 🥉 │ Claude Haiku 5.5              │ good     │ 0.50 / 0.10 USD  │    0.17 │ 2026-12-02 │
-│    │ Claude Fable 5.2              │ overkill │ 40.00 / 8.00 USD │   13.33 │ 2026-12-02 │
+│ 🥈 │ Gemma 4 26B MoE               │ good     │ 0.23 / 0.07 USD  │    0.10 │ 2026-12-24 │
+│ 🥉 │ Claude Haiku 5.5              │ good     │ 0.50 / 0.10 USD  │    0.17 │ 2026-12-24 │
+│    │ Claude Fable 5.2              │ overkill │ 40.00 / 8.00 USD │   13.33 │ 2026-12-24 │
 └────┴───────────────────────────────┴──────────┴──────────────────┴─────────┴────────────┘
 Blended = price per 1M tokens at 5:1 input:output, an assumption set by 
 cost.input_output_ratio in rating-rules.yaml. It compares models; it does not estimate a 
@@ -59,9 +59,9 @@ capability=medium -> good).
 Read: constitution, spec, tasks
 ```
 
-Abridged: the real run scores all 40 models in the catalog and lists every one of them. Prices and ratings above are generated from [`data/models.yaml`](./data/models.yaml), so they cannot go stale silently.
+Abridged: the real run scores all 41 models in the catalog and lists every one of them. Prices and ratings above are generated from [`data/models.yaml`](./data/models.yaml), so they cannot go stale silently.
 
-**Mistral Small 3.2 24B (local)** is right-sized for this project and costs nothing per token — it runs on your own hardware. **Claude Fable 5.2**, the priciest option this project does not need, bills $40.00/M output, $8.00/M input. If you would rather not self-host, the cheapest hosted model that still fits is **Gemma 4 26B MoE** at $0.30/M output, $0.09/M input — **107× cheaper** at 5:1 input:output (133× on output alone) than reaching for the frontier.
+**Mistral Small 3.2 24B (local)** is right-sized for this project and costs nothing per token — it runs on your own hardware. **Claude Fable 5.2**, the priciest option this project does not need, bills $40.00/M output, $8.00/M input. If you would rather not self-host, the cheapest hosted model that still fits is **Gemma 4 26B MoE** at $0.23/M output, $0.07/M input — **133× cheaper** at 5:1 input:output (178× on output alone) than reaching for the frontier.
 <!-- END generated-example -->
 
 The demand profile was estimated once by a local judge and pinned, so this example is

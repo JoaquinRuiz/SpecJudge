@@ -9,6 +9,23 @@ Entries before 0.1.4 were reconstructed from the git tags and the GitHub release
 
 ## [Unreleased]
 
+### Changed
+
+- **Catalog brought up to date** (2026-12-24). The catalog goes from 40 to 41 models.
+  - **The GPT-6 family replaces GPT-5.6**: GPT-6.3 Astra (40.00/8.00), GPT-6.2 Sol
+    (10.00/2.00), GPT-6.1 Terra (5.00/1.00) and GPT-6 Luna (0.50/0.10). Astra is a new tier
+    above Sol, so GPT-6.2 Sol does not inherit GPT-5.6 Sol's top levels: it is rated below
+    Astra, by its place in the family. Terra and Luna carry their predecessors' levels.
+  - **Successors replace their predecessors at the same price**: Claude Opus 5.6 and
+    Sonnet 5.6 (released 2026-12-21), and Gemini Helium in place of Gemini 4 Hydrogen
+    (released 2026-12-18). Each carries its predecessor's capability levels, not re-assessed.
+  - **Gemma 4 26B MoE** is cheaper on OpenRouter: 0.225/0.075, down from 0.30/0.09. The
+    README headline moves from 107× to 133× cheaper at 5:1 input:output.
+  - **Re-verified with no change**: the Claude, DeepSeek, GLM and Mistral Large 4 prices on
+    their providers' pages; GPT-5.4 mini and nano, the other Gemini models, Gemma 4 31B and
+    Llama 4 Scout on OpenRouter. Kimi K3.1 Pro, Qwen4 Max and Gemini 3.8 Flash keep their
+    2026-12-02 dates: their providers' pages did not show a price to check against.
+
 ### Fixed
 
 - **Instruction files keep a share of the context-file cap** ([#44]). The reserved
