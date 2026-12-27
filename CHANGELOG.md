@@ -9,6 +9,13 @@ Entries before 0.1.4 were reconstructed from the git tags and the GitHub release
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-27
+
+A release about reading what the project says and pricing what the market sells. Path-specific
+instruction files could be left out by the context-file cap while the output still reported them
+as read; they now get a share of the cap, and anything the cap drops says so. The catalog is
+brought up to date with the GPT-6 family, Claude Opus 5.6 and Sonnet 5.6, and Gemini Helium.
+
 ### Changed
 
 - **Catalog brought up to date** (2026-12-24). The catalog goes from 40 to 41 models.
@@ -34,7 +41,22 @@ Entries before 0.1.4 were reconstructed from the git tags and the GitHub release
   the first two were full. A matching `.instructions.md` was then left unread
   while `instructions_considered` still said `included: true`. The three shares
   are scaled to the cap, and a file the cap leaves out is reported as not included,
-  with a reason that names `sources.max_context_files`.
+  with a reason that names `sources.max_context_files`. Fixed by [@Yurii201811] in [#48].
+  **Behaviour change:** at the default cap, a repository that fills every kind now reads
+  6 agent-context files, 3 ADRs and 3 instruction files, where it read 8 agent files and
+  4 ADRs before. Raise `sources.max_context_files` to 16 or more to get the declared
+  8/4/4 back.
+
+### Security
+
+- **certifi bumped to 2026.11.20 in `uv.lock`** ([#52], [#53]), past CVE-2026-144304. It
+  affects installs from the lockfile that send the judge over HTTPS with `--judge-url`;
+  `pip install` and `uvx` resolve certifi on their own.
+
+### Known issues
+
+- An instruction file that fits in the context-file cap but is then skipped as generated
+  still reports `included: true` ([#49]).
 
 ## [0.8.0] - 2026-12-02
 
@@ -928,7 +950,8 @@ community-maintained catalog by how well each model **fits** the job.
 - Explicit degradation with distinct exit codes when project data is insufficient,
   the judge is unavailable, or the catalog is empty.
 
-[Unreleased]: https://github.com/JoaquinRuiz/SpecJudge/compare/v0.8.0...HEAD
+[Unreleased]: https://github.com/JoaquinRuiz/SpecJudge/compare/v0.9.0...HEAD
+[0.9.0]: https://github.com/JoaquinRuiz/SpecJudge/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/JoaquinRuiz/SpecJudge/compare/v0.7.1...v0.8.0
 [0.7.1]: https://github.com/JoaquinRuiz/SpecJudge/compare/v0.7.0...v0.7.1
 [0.7.0]: https://github.com/JoaquinRuiz/SpecJudge/compare/v0.6.1...v0.7.0
@@ -981,8 +1004,13 @@ community-maintained catalog by how well each model **fits** the job.
 [#33]: https://github.com/JoaquinRuiz/SpecJudge/issues/33
 [@sabelaV]: https://github.com/sabelaV
 [@lweis-83]: https://github.com/lweis-83
+[@Yurii201811]: https://github.com/Yurii201811
 [#35]: https://github.com/JoaquinRuiz/SpecJudge/issues/35
 [#4]: https://github.com/JoaquinRuiz/SpecJudge/issues/4
 [#38]: https://github.com/JoaquinRuiz/SpecJudge/issues/38
 [#41]: https://github.com/JoaquinRuiz/SpecJudge/issues/41
 [#44]: https://github.com/JoaquinRuiz/SpecJudge/issues/44
+[#48]: https://github.com/JoaquinRuiz/SpecJudge/pull/48
+[#49]: https://github.com/JoaquinRuiz/SpecJudge/issues/49
+[#52]: https://github.com/JoaquinRuiz/SpecJudge/issues/52
+[#53]: https://github.com/JoaquinRuiz/SpecJudge/pull/53

@@ -8,6 +8,14 @@ points at. Keeping an independent number would mean a release tag of its own for
 change. One number for the whole repository is the cheaper answer, and the cost is that
 this one moves when SpecJudge moves even if nothing here changed.
 
+## [0.9.0] - 2026-12-27
+
+### Changed
+
+- Nothing here moved. The number follows SpecJudge, which now gives instruction files a
+  share of the context-file cap and refreshed its catalog. The `--json` fields the command
+  reads are unchanged.
+
 ## [0.8.0] - 2026-12-02
 
 ### Changed
