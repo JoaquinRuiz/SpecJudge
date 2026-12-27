@@ -5,6 +5,12 @@ name: Pages
 # Rebuilt whenever something that changes the page lands on main: the catalog,
 # the rating rules, the template, or the code. The prices on the demo are then
 # always the ones in the repository, never the ones from the day it went up.
+#
+# There is no release trigger. The github-pages environment only deploys from
+# main, so a run started by a release tag is rejected, and through the
+# concurrency group it also cancels the push run for the same commit. A
+# release commit already touches pyproject.toml, so its push to main rebuilds
+# the page.
 on:
   push:
     branches: [main]
@@ -17,8 +23,6 @@ on:
       - "examples/**"
       - "pyproject.toml"
       - ".github/workflows/pages.yml"
-  release:
-    types: [published]
   workflow_dispatch:
 
 permissions:
