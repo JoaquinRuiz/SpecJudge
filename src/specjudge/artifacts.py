@@ -101,10 +101,11 @@ def read_project(project_path: Path | str, rules: RatingRules) -> ProjectAnalysi
     # Context files are read alongside the SDD artifacts, never instead of them:
     # they describe the environment, the artifacts describe the work, and the two
     # do not overlap (FR-024).
-    environment, dropped = _read_environment(
+    environment, dropped, generated = _read_environment(
         project_path, rules.max_context_files, warnings, applicable
     )
     instructions = _left_out_by_cap(instructions, dropped, project_path)
+    instructions = _skipped_as_generated(instructions, generated, project_path)
 
     artifacts = [constitution, spec, tasks, plan, *environment]
 
@@ -153,6 +154,32 @@ def _decide_instructions(
     return decide(contents, existing, planned, mode, project_path)
 
 
+def _rewrite_excluded_instructions(
+    instructions: list[InstructionFile],
+    excluded: list[tuple[str, Path]],
+    project_path: Path,
+    reason: str,
+) -> list[InstructionFile]:
+    excluded_paths = {
+        path.relative_to(project_path).as_posix()
+        for kind, path in excluded
+        if kind == "instructions"
+    }
+    if not excluded_paths:
+        return instructions
+    return [
+        InstructionFile(
+            path=item.path,
+            apply_to=item.apply_to,
+            included=False,
+            reason=reason,
+        )
+        if item.included and item.path in excluded_paths
+        else item
+        for item in instructions
+    ]
+
+
 def _left_out_by_cap(
     instructions: list[InstructionFile],
     dropped: list[tuple[str, Path]],
@@ -163,28 +190,26 @@ def _left_out_by_cap(
     `included` is documented as that fact. Leaving the pre-cap verdict in place
     told `--json` the opposite of what was read (#44).
     """
-    left_out = {
-        path.relative_to(project_path).as_posix()
-        for kind, path in dropped
-        if kind == "instructions"
-    }
-    if not left_out:
-        return instructions
-    reason = "matched, but left out by the context-file cap (sources.max_context_files)"
-    updated: list[InstructionFile] = []
-    for item in instructions:
-        if item.included and item.path in left_out:
-            updated.append(
-                InstructionFile(
-                    path=item.path,
-                    apply_to=item.apply_to,
-                    included=False,
-                    reason=reason,
-                )
-            )
-        else:
-            updated.append(item)
-    return updated
+    return _rewrite_excluded_instructions(
+        instructions,
+        dropped,
+        project_path,
+        "matched, but left out by the context-file cap (sources.max_context_files)",
+    )
+
+
+def _skipped_as_generated(
+    instructions: list[InstructionFile],
+    generated: list[tuple[str, Path]],
+    project_path: Path,
+) -> list[InstructionFile]:
+    """A file skipped by the generated-file check did not reach the judge (#49)."""
+    return _rewrite_excluded_instructions(
+        instructions,
+        generated,
+        project_path,
+        "matched, but skipped as generated (remove the generated marker if you wrote it yourself)",
+    )
 
 
 def _read_environment(
@@ -192,11 +217,12 @@ def _read_environment(
     max_files: int,
     warnings: list[str],
     instructions: list[Path] | None = None,
-) -> tuple[list[SDDArtifact], list[tuple[str, Path]]]:
+) -> tuple[list[SDDArtifact], list[tuple[str, Path]], list[tuple[str, Path]]]:
     """Every context file that survives discovery, the cap and the generated check.
 
-    The second value is what the cap dropped, so the caller can stop reporting
-    those instruction files as included.
+    The second and third values are what the cap dropped and what the generated
+    check skipped, so the caller can stop reporting those instruction files as
+    included.
     """
     found, dropped = context_files(project_path, max_files, instructions)
 
@@ -225,7 +251,7 @@ def _read_environment(
             f"already shows. Remove the generated marker if you wrote it yourself."
         )
 
-    return environment, dropped
+    return environment, dropped, generated
 
 
 def _classify(
